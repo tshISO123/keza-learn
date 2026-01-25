@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Keza Learn - Educational Portal</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+    
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Keza Learn">
+    <link rel="apple-touch-icon" href="logo192.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Outfit (Display), Inter (Body), and Playfair Display (Editorial/Notes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <script>
+      // POLYFILL: Ensure process.env exists in the browser to prevent crashes in libraries
+      window.process = {
+        env: {
+          NODE_ENV: 'development',
+          // If you have a specific API key variable name expected by your SDK, ensure it's mapped here if not handled by the build tool.
+          // Note: Actual secrets should be injected by the build system or server.
+        }
+      };
+
+      if (localStorage.getItem('keza-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Inter"', 'sans-serif'],
+              display: ['"Outfit"', 'sans-serif'],
+              serif: ['"Playfair Display"', 'serif'],
+            },
+            colors: {
+              keza: {
+                primary: {
+                  50: '#F0F5FF', 100: '#E0EAFF', 200: '#C2D6FF', 300: '#94B8FF', 400: '#5C91FC', 
+                  500: '#2E67F6', 600: '#1A4ED8', 700: '#173DB6', 800: '#183391', 900: '#172C73', 950: '#101B45',
+                },
+                secondary: { 50: '#ECFDF5', 100: '#D1FAE5', 500: '#10B981', 600: '#059669', 900: '#064E3B' },
+                accent: { gold: '#FACC15', sand: '#FFFDF5' },
+                neutral: {
+                  50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8',
+                  500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1E293B', 900: '#0F172A', 950: '#020617',
+                },
+                dark: { bg: '#0f172a', surface: '#1e293b', surfaceHighlight: '#334155', border: 'rgba(255, 255, 255, 0.08)' }
+              }
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+              'glow': '0 0 20px rgba(46, 103, 246, 0.4)',
+              'textbook': '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+      #root { height: 100%; }
+      body { background-color: #F8FAFC; color: #0F172A; font-family: 'Inter', sans-serif; }
+      .dark body { background-color: #0f172a; color: #94A3B8; }
+      
+      .math-textbook-card {
+        background-color: #ffffff;
+        background-image: linear-gradient(#f8fafc 1px, transparent 1px);
+        background-size: 100% 2.5rem;
+        border-left: 4px solid #2E67F6;
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+      }
+      .dark .math-textbook-card {
+        background-color: rgba(30, 41, 59, 0.4);
+        background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+        border-left-color: #1A4ED8;
+      }
+      
+      .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; }
+      .katex { font-size: 1.1em !important; }
+      
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "dompurify": "https://esm.sh/dompurify@3.0.8",
+    "zustand": "https://esm.sh/zustand@4.5.0?external=react",
+    "zustand/middleware": "https://esm.sh/zustand@4.5.0/middleware?external=react",
+    "react-window": "https://esm.sh/react-window@1.8.10?external=react,react-dom",
+    "react-virtualized-auto-sizer": "https://esm.sh/react-virtualized-auto-sizer@1.0.24?external=react,react-dom",
+    "framer-motion": "https://esm.sh/framer-motion@11.0.8?external=react,react-dom",
+    "zod": "https://esm.sh/zod@3.22.4",
+    "buffer": "https://esm.sh/buffer@^6.0.3",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "express-rate-limit": "https://esm.sh/express-rate-limit@^8.2.1",
+    "zustand/": "https://esm.sh/zustand@^5.0.9/",
+    "@nestjs/common": "https://esm.sh/@nestjs/common@^11.1.9",
+    "@nestjs/config": "https://esm.sh/@nestjs/config@^4.0.2",
+    "socket.io-client": "https://esm.sh/socket.io-client@^4.7.4",
+    "socket.io": "https://esm.sh/socket.io@^4.8.1",
+    "crypto": "https://esm.sh/crypto@^1.0.1",
+    "path": "https://esm.sh/path@^0.12.7",
+    "@nestjs/core": "https://esm.sh/@nestjs/core@^11.1.9",
+    "express": "https://esm.sh/express@^5.2.1",
+    "argon2": "https://esm.sh/argon2@^0.44.0",
+    "@nestjs/jwt": "https://esm.sh/@nestjs/jwt@^11.0.2",
+    "@nestjs/cache-manager": "https://esm.sh/@nestjs/cache-manager@^3.0.1",
+    "class-validator": "https://esm.sh/class-validator@^0.14.3",
+    "class-transformer": "https://esm.sh/class-transformer@^0.5.1",
+    "cache-manager": "https://esm.sh/cache-manager@^7.2.7",
+    "@nestjs/testing": "https://esm.sh/@nestjs/testing@^11.1.9",
+    "@nestjs/throttler": "https://esm.sh/@nestjs/throttler@^6.5.0",
+    "passport-jwt": "https://esm.sh/passport-jwt@^4.0.1",
+    "@nestjs/passport": "https://esm.sh/@nestjs/passport@^11.0.5",
+    "@nestjs/platform-express": "https://esm.sh/@nestjs/platform-express@^11.1.9",
+    "@nestjs/websockets": "https://esm.sh/@nestjs/websockets@^11.1.9",
+    "@nestjs/serve-static": "https://esm.sh/@nestjs/serve-static@^5.0.4",
+    "@prisma/client": "https://esm.sh/@prisma/client@^7.2.0",
+    "bullmq": "https://esm.sh/bullmq@^5.66.1",
+    "@nestjs/bullmq": "https://esm.sh/@nestjs/bullmq@^11.0.4",
+    "vitest": "https://esm.sh/vitest@^4.0.16",
+    "util": "https://esm.sh/util@^0.12.5",
+    "child_process": "https://esm.sh/child_process@^1.0.2",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react",
+    "uuid": "https://esm.sh/uuid@^13.0.0",
+    "@aws-sdk/client-s3": "https://esm.sh/@aws-sdk/client-s3@^3.965.0"
+  }
+}
+</script>
+<script type="module" src="./index.tsx"></script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased selection:bg-keza-primary-500 selection:text-white pb-safe pt-top-safe">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
